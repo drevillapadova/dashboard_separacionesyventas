@@ -2155,7 +2155,18 @@ function rOps(){
         <td style="color:var(--muted)">${x.tf||'—'}</td>
         <td style="color:var(--faint)">${x.fecha}</td>
       </tr>`
-    ).join('') || '<tr><td colspan="11" style="text-align:center;padding:32px;color:var(--faint)">Sin registros</td></tr>';
+    ).join('') + (rows.length ? (() => {
+      const tot = rows.reduce((s, x) => s + (Number(x.pr) || 0), 0);
+      const tdT = 'style="font-weight:700;background:var(--surface-2);border-top:2px solid var(--line);border-bottom:none"';
+      return `<tr class="ops-total">
+        <td ${tdT}>Total</td>
+        <td ${tdT}></td><td ${tdT}></td><td ${tdT}></td>
+        <td ${tdT.replace('font-weight:700;','font-weight:600;color:var(--muted);')}>${rows.length} ${rows.length === 1 ? 'operación' : 'operaciones'}</td>
+        <td ${tdT}></td>
+        <td ${tdT.replace('font-weight:700;','font-weight:800;color:var(--ven);font-variant-numeric:tabular-nums;')}>S/ ${tot.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
+        <td ${tdT}></td><td ${tdT}></td><td ${tdT}></td><td ${tdT}></td>
+      </tr>`;
+    })() : '<tr><td colspan="11" style="text-align:center;padding:32px;color:var(--faint)">Sin registros</td></tr>');
 }
 
 function exportOps(){
