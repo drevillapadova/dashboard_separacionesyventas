@@ -2210,9 +2210,10 @@ function exportOps(){
     c.fill = { type:'pattern', pattern:'solid', fgColor:{argb:'FF1E3A5F'} };
   });
   rows.forEach(r => {
-    ws.addRow([r.pn||'', r.st||'', r.ti||'', r.in||'', r.cl||'', Math.round(r.pm2||0)||'', Math.round(r.pr||0), r.vnd||'', r.ca||'', r.tf||'', r.fecha||'']);
+    ws.addRow([r.pn||'', r.st||'', r.ti||'', r.in||'', r.cl||'', Math.round(r.pm2||0)||'', Math.round((Number(r.pr)||0)*100)/100, r.vnd||'', r.ca||'', r.tf||'', r.fecha||'']);
   });
   ws.columns.forEach(col => { col.width = 18; });
+  ws.getColumn(7).numFmt = '#,##0.00';
 
   wb.xlsx.writeBuffer().then(buffer => {
     const blob = new Blob([buffer], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
